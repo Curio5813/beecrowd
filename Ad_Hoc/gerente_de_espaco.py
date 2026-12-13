@@ -68,7 +68,7 @@ def gerente_de_espaco():
     while n != 0:
         capacidade = input()
         tamanho1, tamanho2, volume1, volume2, particoes, temp, atividades = "", "", "", "", 0, [], []
-        registros_capacidades = ["Kb", "Mb", "Gb"]
+        registros_capacidades, temp_blocos, blocos = ["Kb", "Mb", "Gb"], [], []
         for i in range(len(capacidade)):
             if capacidade[i] in '1234567890':
                 tamanho1 += capacidade[i]
@@ -113,6 +113,23 @@ def gerente_de_espaco():
                         tamanho1 -= int(atividades[j][2]) * 1000
                     elif operacoes[1] in atividades[j] and atividades[j][3] in registros_capacidades[2]:
                         tamanho1 -= int(atividades[j][2]) * 1000_000
+                if tamanho1 < 0:
+                    blocos.append("ERRO: disco cheio")
+                else:
+                    print(temp_blocos)
+                    for j in range(8):
+                        if particoes < tamanho1:
+                            temp_blocos.append("#")
+                            tamanho1 -= particoes
+                        elif particoes > tamanho1 and 75 < (tamanho1 / particoes) * 100 <= 100:
+                            temp_blocos.append("#")
+                            tamanho1 -= particoes
+                        elif particoes > tamanho1 and 25 < (tamanho1 / particoes) * 100 <= 75:
+                            temp_blocos.append("-")
+                            tamanho1 -= particoes
+                        elif particoes > tamanho1 and 0 <= (tamanho1 / particoes) * 100 <= 25:
+                            temp_blocos.append(" ")
+                            tamanho1 -= particoes
             print(atividades)
             if len(operacoes) == 2:
                 temp.append(operacoes[0])
@@ -125,25 +142,23 @@ def gerente_de_espaco():
                         tamanho1 += int(atividades[j][2]) * 1000
                     elif operacoes[1] in atividades[j] and atividades[j][3] in registros_capacidades[2]:
                         tamanho1 += int(atividades[j][2]) * 1000_000
+                for j in range(8):
+                    if particoes < tamanho1:
+                        temp_blocos.append("#")
+                        tamanho1 -= particoes
+                    elif particoes > tamanho1 and 75 < (tamanho1 / particoes) * 100 <= 100:
+                        temp_blocos.append("#")
+                        tamanho1 -= particoes
+                    elif particoes > tamanho1 and 25 < (tamanho1 / particoes) * 100 <= 75:
+                        temp_blocos.append("-")
+                        tamanho1 -= particoes
+                    elif particoes > tamanho1 and 0 <= (tamanho1 / particoes) * 100 <= 25:
+                        temp_blocos.append(" ")
+                        tamanho1 -= particoes
         # print(tamanho1)
         if tamanho1 < 0:
             print("ERRO: disco cheio")
-        else:
-            for i in range(8):
-                if particoes < tamanho1:
-                    print(f"{'[#]'}", end=" ")
-                    tamanho1 -= particoes
-                elif particoes > tamanho1 and 75 < (tamanho1 / particoes) * 100 <= 100:
-                    print(f"{'[#]'}", end=" ")
-                    tamanho1 -= particoes
-                elif particoes > tamanho1 and 25 < (tamanho1 / particoes) * 100 <= 75:
-                    print(f"{'[-]'}", end=" ")
-                    tamanho1 -= particoes
-                elif particoes > tamanho1 and 0 <= (tamanho1 / particoes) * 100 <= 25:
-                    print(f"{'[-]'}", end=" ")
-                    tamanho1 -= particoes
-                else:
-                    print(f"{'[ ]'}", end=" ")
+
         # print(tamanho1)
         n = int(input())
 
