@@ -1,3 +1,7 @@
+from math import gcd, lcm
+from time import sleep
+
+
 def fervendo_vegetais():
     """
     O truque para ferver vegetais é garantir que todos os pedaços tenham
@@ -21,22 +25,52 @@ def fervendo_vegetais():
     resposta ótima para a proporção T é a mesma que para a proporção T + 0,0001.
     :return:
     """
-    t, n = input().split(" ")
-    t, n = float(t), int(n)
-    w = list(map(int, input().split(" ")))
-    w_total = sum(w)
-    p = w_total - w_total * t
-    cortes, pedacos = 0, 0
-    print(p)
-    for i in range(2, w_total + 1):
-        while w_total % i == 0 and w_total > p:
-            w_total //= i
-            cortes += i - 1
-            pedacos += i
-            print(cortes, pedacos, w_total)
-        if w_total <= p:
-            break
-    print(pedacos - cortes)
+    limite, n = input().split(" ")
+    limite, n = float(limite), int(n)
+    pedacos = list(map(int, input().split(" ")))
+    pedacos.sort()
+    cortes, cont = 0, 0
+    mdc = gcd(*pedacos)
+    mmc = lcm(pedacos[0], mdc)
+    print(mmc)
+    for i in range(len(pedacos)):
+        razao = pedacos[0] / pedacos[i - 1]
+        pedaco = pedacos[i - 1]
+        print(pedaco, pedacos)
+        while razao < limite:
+            cortes += 1
+            if gcd(pedacos[-1], pedacos[0]) == 1:
+                pedacos.pop(-1)
+                pedaco = pedacos[-1]
+                cortes -= 1
+            else:
+                pedaco -= mmc
+            pedacos.append(pedaco)
+            pedacos.append(mmc)
+            pedacos.sort()
+            pedacos.pop()
+            razao = pedacos[i] / pedacos[-1]
+            print(len(set(pedacos)))
+            temp = pedacos[-1]
+            if len(set(pedacos)) == 2 and pedacos.count(pedacos[-1]) == 1:
+                if pedacos[-1] - mmc == pedacos[0]:
+                    pedacos[-1] -= mmc
+                    cortes += 1
+                    break
+                while pedacos[0] / pedacos[-1] < limite:
+                    pedacos[-1] -= 1
+                    cont += 1
+                pedacos.append(pedacos[-1])
+                pedacos.append(temp - cont)
+                break
+            pedaco = max(pedacos)
+            if mmc >= pedaco:
+                mmc //= 2
+            print(pedacos, mmc, razao)
+            sleep(0.5)
+            pedacos.sort()
+    print(cortes)
+
 
 
 if __name__ == '__main__':
@@ -44,8 +78,50 @@ if __name__ == '__main__':
 
 
 """
+0.99 2
+100 1000
 0.99 3
 2000 3000 4000
 0.80 2
 1000 1400
+0.80 3
+100 101 250
+0.74 3
+120 180 240
+0.85 2
+500 750
+0.90 4
+300 450 600 750
+0.60 2
+100 250
+0.95 3
+1000 1050 1100
+0.80 3
+150 200 350
+0.70 2
+80 115
+0.99 2
+500000 999999
+0.55 4
+10 19 35 50
+0.88 4
+400 400 400 900
+"""
+
+"""
+9
+3
+6
+6
+2
+3
+10
+1
+28
+7
+1
+1
+5
+1
+
 """
